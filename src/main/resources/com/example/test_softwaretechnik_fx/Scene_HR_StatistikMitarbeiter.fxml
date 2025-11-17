@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.test_softwaretechnik_fx.HR">
+   <children>
+      <Label layoutX="180.0" layoutY="48.0" text="Statistik für Geschäftsjahr X von Mitarbeiter Y" />
+      <Button layoutX="520.0" layoutY="350.0" mnemonicParsing="false" onAction="#switchtoHRAnsichtScene" prefWidth="51.0" text="zurück" />
+      <Label layoutX="224.0" layoutY="162.0" text="(Statistik der Mitarbeiter HR)" />
+   </children>
+</AnchorPane>
