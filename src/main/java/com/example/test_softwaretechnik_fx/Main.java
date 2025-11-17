@@ -42,7 +42,7 @@ public class Main extends Application {
         mitarbeiterHashMap.put(m3.getName(), m3);
         mitarbeiterHashMap.put(m4.getName(), m4);
 
-        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("Scene_MA_MitarbeiterAnsicht.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("Scene_login.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 600, 400);
         stage.setTitle("Login");
         stage.setScene(scene);

@@ -10,11 +10,13 @@
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseMoved="#fillChoiceBox" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.test_softwaretechnik_fx.HR">
     <children>
         <Button layoutX="520.0" layoutY="350.0" mnemonicParsing="false" onAction="#switchtoHRAnsichtScene" prefWidth="51.0" text="zurück" />
-        <Label fx:id="selectedMitarbeiterLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="216.0" layoutY="49.0" text="Eintragung Krankheit Mitarbeiter:" />
-        <Button layoutX="55.0" layoutY="320.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="75.0" text="Eintragen" />
+        <Label fx:id="selectedMitarbeiterLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="233.0" layoutY="16.0" prefHeight="38.0" prefWidth="133.0" text="Eintragung Krankheit" />
+        <Button layoutX="262.0" layoutY="347.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="75.0" text="Eintragen" />
         <DatePicker fx:id="datePicker" layoutX="25.0" layoutY="98.0" />
-        <ChoiceBox fx:id="krankheitChoiceBox" layoutX="225.0" layoutY="98.0" onMouseClicked="#mitarbeiterAuswahl" prefWidth="150.0" />
+        <ChoiceBox fx:id="krankheitMitarbeiterChoiceBox" layoutX="225.0" layoutY="98.0" onMouseClicked="#mitarbeiterAuswahl" prefWidth="150.0" />
         <Button layoutX="400.0" layoutY="98.0" mnemonicParsing="false" onAction="#krankheitHinzufuegen" text="Hinzufügen" />
         <TextArea fx:id="krankheitTextArea" layoutX="168.0" layoutY="135.0" prefHeight="200.0" prefWidth="272.0" />
+      <Label layoutX="65.0" layoutY="74.0" text="Datum auswählen" />
+      <Label layoutX="244.0" layoutY="74.0" text="Mitarbeiter auswählen" />
     </children>
 </AnchorPane>

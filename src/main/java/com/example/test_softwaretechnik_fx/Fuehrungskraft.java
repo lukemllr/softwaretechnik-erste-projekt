@@ -10,83 +10,128 @@ import java.util.List;
 
 public class Fuehrungskraft {
 
+
+    // -------------------------
+    // Arbeitszeit
+    // -------------------------
+
     @FXML
     private TextArea mitarbeiterZeitenTextArea;
 
     @FXML
-    private ChoiceBox<String> mitarbeiterChoiceBox;
+    private ChoiceBox<String> arbeitszeitMitarbeiterChoiceBox;
 
+    private boolean arbeitszeitChoiceBoxAusgefuellt = false;
+
+    public void fillArbeitszeitMitarbeiterChoiceBox() {
+        if (!arbeitszeitChoiceBoxAusgefuellt) {
+            for (String mitarbeiter : Mitarbeiter.mitarbeiterHashMap.keySet()) {
+                arbeitszeitMitarbeiterChoiceBox.getItems().add(mitarbeiter);
+            }
+            arbeitszeitChoiceBoxAusgefuellt = true;
+        }
+    }
 
     public void ladeArbeitszeitenVonAuswahl() {
-        String key = mitarbeiterChoiceBox.getValue();
+        String name = arbeitszeitMitarbeiterChoiceBox.getValue();
 
-        if (key == null) {
-            mitarbeiterZeitenTextArea.setText("Bitte einen Mitarbeiter auswählen.");
+        List<String> offene = DateiManager.ladeArbeitszeitenOffen(name);
+
+        mitarbeiterZeitenTextArea.setText(offene.toString());
+
+        if (offene.isEmpty()) {
+            mitarbeiterZeitenTextArea.setText("Keine offenen Arbeitszeiten.");
             return;
         }
 
-        Mitarbeiter m = Mitarbeiter.mitarbeiterHashMap.get(key);
-
-        if (m == null) {
-            mitarbeiterZeitenTextArea.setText("Mitarbeiter nicht gefunden.");
-            return;
-        }
-
-        // Arbeitszeiten abrufen
-        List<String> arbeitszeiten = m.getArbeitszeitenListe(); // oder m.getArbeitszeiten()
-
-        if (arbeitszeiten.isEmpty()) {
-            mitarbeiterZeitenTextArea.setText("Keine Arbeitszeiten eingetragen.");
-            return;
-        }
-
-        // Text zusammenbauen
-        StringBuilder sb = new StringBuilder();
-        for (String eintrag : arbeitszeiten) {
-            sb.append(eintrag).append("\n");
-        }
-
-        mitarbeiterZeitenTextArea.setText(sb.toString());
+        mitarbeiterZeitenTextArea.setText(String.join("\n", offene));
     }
-
-
-
-    private Boolean maChoiceBoxfilled = false;
-    public void fillMitarbeiterChoiceBox() {
-
-        //mitarbeiterChoiceBox.getItems().clear();  // vorsichtshalber leeren
-        if(!maChoiceBoxfilled) {
-            for (String key : Mitarbeiter.mitarbeiterHashMap.keySet()) {
-                mitarbeiterChoiceBox.getItems().add(key);
-            }
-            maChoiceBoxfilled = true;
-        }
-    }
-
-
-    @FXML
     public void mitarbeiterZeitenAnnehmen() {
-        Main.mitarbeiterHashMap.get(LoginController.currentMitarbeiter).genehmigt =true;
-        System.out.println("Zeiten annehmen test: " + Main.mitarbeiterHashMap.get(LoginController.currentMitarbeiter).genehmigt);
+
+        String name = arbeitszeitMitarbeiterChoiceBox.getValue();
+
+        List<String> offene = DateiManager.ladeArbeitszeitenOffen(name);
+
+        for (String eintrag : offene) {
+            DateiManager.speichereArbeitszeitGenehmigt(name, eintrag);
+        }
+
+        // Offene Datei löschen oder leeren
+        DateiManager.leereDatei("arbeitszeit_offen_" + name + ".txt");
+
+        mitarbeiterZeitenTextArea.setText("Arbeitszeiten genehmigt.");
     }
-    @FXML
     public void mitarbeiterZeitenAblehnen() {
-        Main.mitarbeiterHashMap.get(LoginController.currentMitarbeiter).genehmigt =false;
-        System.out.println("Zeiten ablehnen test: " + Main.mitarbeiterHashMap.get(LoginController.currentMitarbeiter).genehmigt);
 
+        String name = arbeitszeitMitarbeiterChoiceBox.getValue();
+
+        DateiManager.leereDatei("arbeitszeit_offen_" + name + ".txt");
+
+        mitarbeiterZeitenTextArea.setText("Arbeitszeiten abgelehnt.");
     }
 
 
 
+    // ------------------------
+    // Urlaub
+    // ------------------------
 
-    public void pruefeMonatsblatt(){
+    @FXML
+    private TextArea urlaubTextArea;
 
+    @FXML
+    private ChoiceBox<String> urlaubChoiceBox;
+
+    private boolean urlaubChoiceBoxAusgefuellt = false;
+
+    public void fillUrlaubMitarbeiterChoiceBox() {
+        if (!urlaubChoiceBoxAusgefuellt) {
+            for (String mitarbeiter : Mitarbeiter.mitarbeiterHashMap.keySet()) {
+                urlaubChoiceBox.getItems().add(mitarbeiter);
+            }
+            urlaubChoiceBoxAusgefuellt = true;
+        }
     }
-    public void pruefeUrlaubstage(){
 
+    public void ladeUrlaubeVonAuswahl() {
+        String name = urlaubChoiceBox.getValue();
+
+        List<String> offene = DateiManager.ladeUrlaubeOffen(name);
+
+        urlaubTextArea.setText(offene.toString());
+
+        if (offene.isEmpty()) {
+            urlaubTextArea.setText("Kein offener Urlaub.");
+            return;
+        }
+
+        urlaubTextArea.setText(String.join("\n", offene));
     }
 
+    public void urlaubeAnnehmen() {
 
+        String name = urlaubChoiceBox.getValue();
+
+        List<String> offene = DateiManager.ladeUrlaubeOffen(name);
+
+        for (String eintrag : offene) {
+            DateiManager.speichereUrlaubGenehmigt(name, eintrag);
+        }
+
+        // Offene Datei löschen oder leeren
+        DateiManager.leereDatei("urlaub_offen_" + name + ".txt");
+
+        urlaubTextArea.setText("Urlaub genehmigt.");
+    }
+
+    public void urlaubeAblehnen() {
+
+        String name = urlaubChoiceBox.getValue();
+
+        DateiManager.leereDatei("urlaub_offen_" + name + ".txt");
+
+        urlaubTextArea.setText("Urlaub abgelehnt.");
+    }
 
 
 

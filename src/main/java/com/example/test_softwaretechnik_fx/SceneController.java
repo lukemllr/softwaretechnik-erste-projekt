@@ -26,6 +26,7 @@ public class SceneController {
         Scene scene = new Scene(root);
         stage.setTitle(sceneName);
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
     }
 
@@ -51,6 +52,13 @@ public class SceneController {
         event = e;
         scenePath = "Scene_MA_UrlaubBeantragen.fxml";
         sceneName = "Urlaub beantragen";
+        switchScene();
+    }
+
+    public static void switchtoMaGenehmigterUrlaubScene(ActionEvent e) throws IOException {
+        event = e;
+        scenePath  ="Scene_MA_GenehmigterUrlaub.fxml";
+        sceneName = "genehmigter Urlaub";
         switchScene();
     }
 
